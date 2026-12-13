@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Guía de librerías · Virus X en Madrid</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink:#1d2433; --muted:#5b6475; --accent:#b4232c; --accent2:#1f4e79; --code:#f5f6f8; --line:#dfe3ea; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10.3pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 26pt; margin: 0 0 6px; letter-spacing: -0.5px; }
+  h2 { font-size: 16pt; color: var(--accent2); border-bottom: 2px solid var(--accent2); padding-bottom: 4px; margin: 0 0 10px; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 18px 0 4px; color: var(--ink); page-break-after: avoid; }
+  h3 code { font-size: 11pt; background: none; padding: 0; color: var(--accent); }
+  h4 { font-size: 10.5pt; margin: 12px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  p { margin: 4px 0 8px; }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: var(--code); padding: 1px 4px; border-radius: 3px; }
+  pre { background: var(--code); border: 1px solid var(--line); border-left: 3px solid var(--accent2); border-radius: 4px; padding: 8px 10px; font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; margin: 6px 0 10px; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .lib { page-break-before: always; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .tag { font-size: 8.5pt; border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; color: var(--muted); }
+  .uso { font-size: 8.8pt; color: var(--accent2); font-weight: 600; margin: 2px 0 4px; }
+  .nota { background: #fff7e6; border-left: 3px solid #e0a100; padding: 6px 10px; margin: 8px 0; font-size: 9.4pt; page-break-inside: avoid; }
+  .clase { background: #eef5ff; border-left: 3px solid var(--accent2); padding: 6px 10px; margin: 8px 0; font-size: 9.4pt; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 6px 0 12px; page-break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eef1f5; }
+  .fn { page-break-inside: avoid; border-top: 1px dashed var(--line); padding-top: 4px; }
+  .portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .portada .sub { font-size: 13pt; color: var(--muted); margin-bottom: 30px; }
+  .portada .band { width: 70px; height: 6px; background: var(--accent); margin-bottom: 20px; }
+  .toc { columns: 2; column-gap: 24px; font-size: 10pt; }
+  .toc div { break-inside: avoid; margin-bottom: 2px; }
+  .formula { font-family: "Times New Roman", serif; font-size: 11pt; text-align: center; margin: 6px 0 10px; }
+
+  .of { font-size: 8.8pt; font-weight: 600; color: #6b4f00; margin: 8px 0 2px; }
+  pre.ofc { background: #fffaf0; border-left-color: #e0a100; }
+  .url { font-size: 8pt; color: var(--muted); margin: 2px 0 10px; word-break: break-all; }
+  .url a { color: var(--muted); }
+  .sin { font-size: 9pt; color: var(--muted); font-style: italic; }
+  .vers { font-size: 9pt; color: var(--muted); }
+</style></head><body>
+<section class="portada">
+<div class="band"></div>
+<h1>Guía de librerías y funciones</h1>
+<div class="sub">Proyecto «Virus X: Madrid, zona cero»<br>Big Data · Python · Jupyter</div>
+<p>Reúne solo las funciones que se usan en el notebook o que se van a usar en los bloques 3 y 4. De cada una se explica qué hace y cómo se usa en el trabajo, y se añade el <b>ejemplo de su documentación oficial</b>, copiado tal cual de la versión instalada, con el enlace a la página de referencia.</p>
+<div class="nota">Los ejemplos oficiales están en inglés y usan datos de prueba, no los del trabajo. Algunos son un fragmento: el ejemplo completo está en el enlace.</div>
+<p class="vers">Versiones: pandas 3.1.2 · NumPy 2.5.5 · GeoPandas 1.2.1 · mapclassify 2.11.0 · Matplotlib 3.11.2 · seaborn 0.13.2 · libpysal 4.15.1 · esda 2.10.0 · splot 1.1.7 · SciPy 1.18.1</p>
+</section>
+<section class="lib"><h2>Índice</h2><div class="toc"><div>1. pandas: tablas</div><div>2. NumPy: cálculo numérico</div><div>3. GeoPandas: datos espaciales</div><div>4. mapclassify: clases para mapas</div><div>5. Matplotlib y seaborn: gráficos</div><div>6. libpysal, esda y splot: autocorrelación espacial</div><div>7. SciPy: tasa de crecimiento y modelo</div></div></section>
+<section class="lib"><h2>1. pandas: tablas</h2>
+<div class="fn">
+<h3><code>pd.read_csv</code></h3>
+<p>Lee un CSV. Los de la Comunidad y del Ayuntamiento usan <code>;</code> como separador, coma decimal y codificación latin-1.</p>
+<div class="uso">En el trabajo (2.1.2)</div>
+<pre><code>padron = pd.read_csv(datos/&quot;padron_2020_01.csv&quot;, sep=&quot;;&quot;, encoding=&quot;latin-1&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; pd.read_csv(&quot;data.csv&quot;)  # doctest: +SKIP
+   Name  Value
+0   foo      1
+1   bar      2
+2  #baz      3</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html">https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html</a></div>
+</div>
+<div class="fn">
+<h3><code>pd.read_excel</code></h3>
+<p>Lee una hoja de un Excel.</p>
+<div class="uso">En el trabajo (2.1.5)</div>
+<pre><code>centros = pd.read_excel(datos / &quot;centros_servicios_establecimientos_sanitarios.xlsx&quot;, dtype=str)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>The file can be read using the file name as string or an open file object:
+
+&gt;&gt;&gt; pd.read_excel(&quot;tmp.xlsx&quot;, index_col=0)  # doctest: +SKIP
+       Name  Value
+0   string1      1
+1   string2      2
+2  #Comment      3</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html">https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html</a></div>
+</div>
+<div class="fn">
+<h3><code>pd.to_datetime</code></h3>
+<p>Convierte texto en fechas. Con <code>format</code> no hay dudas entre día y mes.</p>
+<div class="uso">En el trabajo (2.1.4)</div>
+<pre><code>df[&quot;fecha&quot;] = pd.to_datetime(df[&quot;fecha_informe&quot;], format=&quot;%Y/%m/%d %H:%M:%S&quot;).dt.normalize()</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>**Handling various input formats**
+
+Assembling a datetime from multiple columns of a :class:`DataFrame`. The keys
+can be common abbreviations like [&#x27;year&#x27;, &#x27;month&#x27;, &#x27;day&#x27;, &#x27;minute&#x27;, &#x27;second&#x27;,
+&#x27;ms&#x27;, &#x27;us&#x27;, &#x27;ns&#x27;]) or plurals of the same
+
+&gt;&gt;&gt; df = pd.DataFrame({&quot;year&quot;: [2015, 2016], &quot;month&quot;: [2, 3], &quot;day&quot;: [4, 5]})
+&gt;&gt;&gt; pd.to_datetime(df)
+0   2015-02-04
+1   2016-03-05
+dtype: datetime64[us]</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html">https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html</a></div>
+</div>
+<div class="fn">
+<h3><code>pd.to_numeric</code></h3>
+<p>Convierte texto en número. Con <code>errors=&quot;coerce&quot;</code>, lo que no es número queda vacío.</p>
+<div class="uso">En el trabajo (2.1.4)</div>
+<pre><code>df[&quot;cod&quot;] = pd.to_numeric(df[&quot;codigo_geometria&quot;].str.strip(), errors=&quot;coerce&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Take separate series and convert to numeric, coercing when told to
+
+&gt;&gt;&gt; s = pd.Series([&quot;1.0&quot;, &quot;2&quot;, -3])
+&gt;&gt;&gt; pd.to_numeric(s)
+0    1.0
+1    2.0
+2   -3.0
+dtype: float64
+&gt;&gt;&gt; pd.to_numeric(s, downcast=&quot;float&quot;)
+0    1.0
+1    2.0
+2   -3.0
+dtype: float32</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html">https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html</a></div>
+</div>
+<div class="fn">
+<h3><code>Series.map</code></h3>
+<p>Sustituye cada valor por el que le corresponde en otra tabla o diccionario. Es la forma más sencilla de traer una columna de otra tabla por su código.</p>
+<div class="uso">En el trabajo (2.1.2)</div>
+<pre><code>barrios[&quot;poblacion&quot;] = barrios[&quot;cod_barrio&quot;].map(pob[&quot;poblacion&quot;])</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; s = pd.Series([&quot;cat&quot;, &quot;dog&quot;, np.nan, &quot;rabbit&quot;])
+&gt;&gt;&gt; s
+0      cat
+1      dog
+2      NaN
+3   rabbit
+dtype: str
+
+``map`` accepts a ``dict`` or a ``Series``. Values that are not found
+in the ``dict`` are converted to ``NaN``, unless the dict has a default
+value (e.g. ``defaultdict``):
+
+&gt;&gt;&gt; s.map({&quot;cat&quot;: &quot;kitten&quot;, &quot;dog&quot;: &quot;puppy&quot;})
+0   kitten
+1    puppy
+2      NaN
+3      NaN
+dtype: str</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html</a></div>
+</div>
+<div class="fn">
+<h3><code>Series.where</code></h3>
+<p>Conserva los valores que cumplen una condición y pone otro valor en el resto.</p>
+<div class="uso">En el trabajo (2.1.2)</div>
+<pre><code>padron[&quot;pob65&quot;] = padron[&quot;poblacion&quot;].where(padron[&quot;COD_EDAD_INT&quot;] &gt;= 65, 0)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; s = pd.Series(range(5))
+&gt;&gt;&gt; s.where(s &gt; 0)
+0    NaN
+1    1.0
+2    2.0
+3    3.0
+4    4.0
+dtype: float64
+&gt;&gt;&gt; s.mask(s &gt; 0)
+0    0.0
+1    NaN
+2    NaN
+3    NaN
+4    NaN
+dtype: float64</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.where.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.where.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.groupby</code></h3>
+<p>Agrupa las filas por una columna y resume cada grupo (suma, media…).</p>
+<div class="uso">En el trabajo (2.1.2)</div>
+<pre><code>pob = padron.groupby(&quot;COD_DIST_BARRIO&quot;)[[&quot;poblacion&quot;, &quot;pob65&quot;]].sum()</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df = pd.DataFrame(
+...     {
+...         &quot;Animal&quot;: [&quot;Falcon&quot;, &quot;Falcon&quot;, &quot;Parrot&quot;, &quot;Parrot&quot;],
+...         &quot;Max Speed&quot;: [380.0, 370.0, 24.0, 26.0],
+...     }
+... )
+&gt;&gt;&gt; df
+   Animal  Max Speed
+0  Falcon      380.0
+1  Falcon      370.0
+2  Parrot       24.0
+3  Parrot       26.0
+&gt;&gt;&gt; df.groupby([&quot;Animal&quot;]).mean()
+        Max Speed
+Animal
+Falcon      375.0
+Parrot       25.0</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.pivot</code></h3>
+<p>Pasa de formato largo (una fila por zona y fecha) a ancho (una columna por zona).</p>
+<div class="uso">En el trabajo (2.1.4)</div>
+<pre><code>df.pivot(index=&quot;fecha&quot;, columns=&quot;cod&quot;, values=&quot;casos_confirmados_totales&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df = pd.DataFrame(
+...     {
+...         &quot;foo&quot;: [&quot;one&quot;, &quot;one&quot;, &quot;one&quot;, &quot;two&quot;, &quot;two&quot;, &quot;two&quot;],
+...         &quot;bar&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;],
+...         &quot;baz&quot;: [1, 2, 3, 4, 5, 6],
+...         &quot;zoo&quot;: [&quot;x&quot;, &quot;y&quot;, &quot;z&quot;, &quot;q&quot;, &quot;w&quot;, &quot;t&quot;],
+...     }
+... )
+&gt;&gt;&gt; df
+    foo   bar  baz  zoo
+0   one   A    1    x
+1   one   B    2    y
+2   one   C    3    z
+3   two   A    4    q
+4   two   B    5    w
+5   two   C    6    t
+
+&gt;&gt;&gt; df.pivot(index=&quot;foo&quot;, columns=&quot;bar&quot;, values=&quot;baz&quot;)
+bar  A   B   C
+foo
+one  1   2   3
+two  4   5   6</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.melt</code></h3>
+<p>Lo contrario de <code>pivot</code>: de una columna por zona a una fila por zona y fecha.</p>
+<div class="uso">En el trabajo (2.1.4)</div>
+<pre><code>t = unida.melt(ignore_index=False, var_name=cod, value_name=&quot;acumulados&quot;).reset_index()</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df = pd.DataFrame(
+...     {
+...         &quot;A&quot;: {0: &quot;a&quot;, 1: &quot;b&quot;, 2: &quot;c&quot;},
+...         &quot;B&quot;: {0: 1, 1: 3, 2: 5},
+...         &quot;C&quot;: {0: 2, 1: 4, 2: 6},
+...     }
+... )
+&gt;&gt;&gt; df
+A  B  C
+0  a  1  2
+1  b  3  4
+2  c  5  6
+
+&gt;&gt;&gt; df.melt(id_vars=[&quot;A&quot;], value_vars=[&quot;B&quot;])
+A variable  value
+0  a        B      1
+1  b        B      3
+2  c        B      5</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.melt.html</a></div>
+</div>
+<div class="fn">
+<h3><code>pd.concat</code></h3>
+<p>Pega tablas una debajo de otra.</p>
+<div class="uso">En el trabajo (2.1.4)</div>
+<pre><code>unida = pd.concat([diaria, semanal[semanal.index &gt; diaria.index[-1]]])</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Combine two ``Series``.
+
+&gt;&gt;&gt; s1 = pd.Series([&quot;a&quot;, &quot;b&quot;])
+&gt;&gt;&gt; s2 = pd.Series([&quot;c&quot;, &quot;d&quot;])
+&gt;&gt;&gt; pd.concat([s1, s2])
+0    a
+1    b
+0    c
+1    d
+dtype: str</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.concat.html">https://pandas.pydata.org/docs/reference/api/pandas.concat.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.diff</code></h3>
+<p>Diferencia con la fila anterior. De acumulados a casos nuevos.</p>
+<div class="uso">En el trabajo (2.1.4)</div>
+<pre><code>nuevos_dia = unida.diff().div(dias, axis=0)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Difference with previous row
+
+&gt;&gt;&gt; df = pd.DataFrame(
+...     {
+...         &quot;a&quot;: [1, 2, 3, 4, 5, 6],
+...         &quot;b&quot;: [1, 1, 2, 3, 5, 8],
+...         &quot;c&quot;: [1, 4, 9, 16, 25, 36],
+...     }
+... )
+&gt;&gt;&gt; df
+   a  b   c
+0  1  1   1
+1  2  1   4
+2  3  2   9
+3  4  3  16
+4  5  5  25
+5  6  8  36
+&gt;&gt;&gt; df.diff()
+     a    b     c
+0  NaN  NaN   NaN
+1  1.0  0.0   3.0
+2  1.0  1.0   5.0
+3  1.0  1.0   7.0
+4  1.0  2.0   9.0
+5  1.0  3.0  11.0</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.diff.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.cummin</code></h3>
+<p>Mínimo acumulado. Aplicado de abajo arriba, corrige los acumulados que bajan.</p>
+<div class="uso">En el trabajo (2.1.4)</div>
+<pre><code>acum[::-1].cummin()[::-1]</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>**Series**
+
+&gt;&gt;&gt; s = pd.Series([2, np.nan, 5, -1, 0])
+&gt;&gt;&gt; s
+0    2.0
+1    NaN
+2    5.0
+3   -1.0
+4    0.0
+dtype: float64
+
+By default, NA values are ignored.
+
+&gt;&gt;&gt; s.cummin()
+0    2.0
+1    NaN
+2    2.0
+3   -1.0
+4   -1.0
+dtype: float64</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.cummin.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.cummin.html</a></div>
+</div>
+<div class="fn">
+<h3><code>Series.rolling</code></h3>
+<p>Ventana móvil: aquí, media de 7 días para suavizar la curva diaria.</p>
+<div class="uso">En el trabajo (P2)</div>
+<pre><code>diaria = ciudad.loc[:&quot;2020-07-01&quot;].rolling(7, center=True).mean()</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df = pd.DataFrame({&quot;B&quot;: [0, 1, 2, np.nan, 4]})
+&gt;&gt;&gt; df
+     B
+0  0.0
+1  1.0
+2  2.0
+3  NaN
+4  4.0
+
+**window**
+
+Rolling sum with a window length of 2 observations.
+
+&gt;&gt;&gt; df.rolling(2).sum()
+     B
+0  NaN
+1  1.0
+2  3.0
+3  NaN
+4  NaN</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.rolling.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.rolling.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.drop_duplicates</code></h3>
+<p>Quita filas repetidas.</p>
+<div class="uso">En el trabajo (2.1.5)</div>
+<pre><code>centros = pd.read_excel(...).drop_duplicates(&quot;centro_nro_registro&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Consider dataset containing ramen rating.
+
+&gt;&gt;&gt; df = pd.DataFrame(
+...     {
+...         &quot;brand&quot;: [&quot;Yum Yum&quot;, &quot;Yum Yum&quot;, &quot;Indomie&quot;, &quot;Indomie&quot;, &quot;Indomie&quot;],
+...         &quot;style&quot;: [&quot;cup&quot;, &quot;cup&quot;, &quot;cup&quot;, &quot;pack&quot;, &quot;pack&quot;],
+...         &quot;rating&quot;: [4, 4, 3.5, 15, 5],
+...     }
+... )
+&gt;&gt;&gt; df
+    brand style  rating
+0  Yum Yum   cup     4.0
+1  Yum Yum   cup     4.0
+2  Indomie   cup     3.5
+3  Indomie  pack    15.0
+4  Indomie  pack     5.0
+
+By default, it removes duplicate rows based on all columns.
+
+&gt;&gt;&gt; df.drop_duplicates()
+    brand style  rating
+0  Yum Yum   cup     4.0
+2  Indomie   cup     3.5
+3  Indomie  pack    15.0
+4  Indomie  pack     5.0</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.sort_values</code></h3>
+<p>Ordena las filas.</p>
+<div class="uso">En el trabajo (2.1.1)</div>
+<pre><code>distritos = distritos.sort_values(&quot;cod_distrito&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df = pd.DataFrame(
+...     {
+...         &quot;col1&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, np.nan, &quot;D&quot;, &quot;C&quot;],
+...         &quot;col2&quot;: [2, 1, 9, 8, 7, 4],
+...         &quot;col3&quot;: [0, 1, 9, 4, 2, 3],
+...         &quot;col4&quot;: [&quot;a&quot;, &quot;B&quot;, &quot;c&quot;, &quot;D&quot;, &quot;e&quot;, &quot;F&quot;],
+...     }
+... )
+# (...)
+&gt;&gt;&gt; df.sort_values(by=[&quot;col1&quot;])
+  col1  col2  col3 col4
+0    A     2     0    a
+1    A     1     1    B
+2    B     9     9    c
+5    C     4     3    F
+4    D     7     2    e
+3  NaN     8     4    D</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.nlargest</code></h3>
+<p>Las n filas con el valor más alto de una columna.</p>
+<div class="uso">En el trabajo (P1)</div>
+<pre><code>barrios.nlargest(5, &quot;densidad&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df = pd.DataFrame(
+...     {
+...         &quot;population&quot;: [
+...             59000000,
+...             65000000,
+...             434000,
+...             434000,
+...             434000,
+# (...)
+&gt;&gt;&gt; df.nlargest(3, &quot;population&quot;)
+        population      GDP alpha-2
+France    65000000  2583560      FR
+Italy     59000000  1937894      IT
+Malta       434000    12011      MT</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.merge</code></h3>
+<p>Une dos tablas por una columna común (como un JOIN de SQL).</p>
+<div class="uso">En el trabajo (2.2)</div>
+<pre><code>t = geo.merge(t, on=geo.columns[0])</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df1 = pd.DataFrame(
+...     {&quot;lkey&quot;: [&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;, &quot;foo&quot;], &quot;value&quot;: [1, 2, 3, 5]}
+... )
+&gt;&gt;&gt; df2 = pd.DataFrame(
+...     {&quot;rkey&quot;: [&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;, &quot;foo&quot;], &quot;value&quot;: [5, 6, 7, 8]}
+... )
+&gt;&gt;&gt; df1
+    lkey value
+# (...)
+&gt;&gt;&gt; df1.merge(df2, left_on=&quot;lkey&quot;, right_on=&quot;rkey&quot;)
+  lkey  value_x rkey  value_y
+0  foo        1  foo        5
+1  foo        1  foo        8
+2  bar        2  bar        6
+3  baz        3  baz        7
+4  foo        5  foo        5
+5  foo        5  foo        8</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html</a></div>
+</div>
+<div class="fn">
+<h3><code>DataFrame.to_csv</code></h3>
+<p>Guarda una tabla en CSV. <code>index=False</code> evita una columna extra con la numeración de filas.</p>
+<div class="uso">En el trabajo (2.1.7)</div>
+<pre><code>t[cols].to_csv(tablas/f&quot;{nombre}.csv&quot;, index=False)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Create &#x27;out.csv&#x27; containing &#x27;df&#x27; without indices
+
+&gt;&gt;&gt; df = pd.DataFrame(
+...     [[&quot;Raphael&quot;, &quot;red&quot;, &quot;sai&quot;], [&quot;Donatello&quot;, &quot;purple&quot;, &quot;bo staff&quot;]],
+...     columns=[&quot;name&quot;, &quot;mask&quot;, &quot;weapon&quot;],
+... )
+&gt;&gt;&gt; df.to_csv(&quot;out.csv&quot;, index=False)  # doctest: +SKIP</code></pre>
+<div class="url">Fuente: <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html">https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html</a></div>
+</div>
+</section><section class="lib"><h2>2. NumPy: cálculo numérico</h2>
+<div class="fn">
+<h3><code>np.isclose</code></h3>
+<p>Compara números con decimales sin exigir igualdad exacta.</p>
+<div class="uso">En el trabajo (4.1)</div>
+<pre><code>assert np.isclose(zbs_a_barrio(ultimo).sum(), ultimo.sum())</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; np.isclose([1e10,1e-7], [1.00001e10,1e-8])
+array([ True, False])</code></pre>
+<div class="url">Fuente: <a href="https://numpy.org/doc/stable/reference/generated/numpy.isclose.html">https://numpy.org/doc/stable/reference/generated/numpy.isclose.html</a></div>
+</div>
+<div class="fn">
+<h3><code>np.log</code></h3>
+<p>Logaritmo natural. Con casos en escala logarítmica, un crecimiento exponencial se ve como una recta.</p>
+<div class="uso">En el trabajo (Bloque 3 (P1 y P3))</div>
+<pre><code>np.log(casos)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; np.log([1, np.e, np.e**2, 0])
+array([  0.,   1.,   2., -inf])</code></pre>
+<div class="url">Fuente: <a href="https://numpy.org/doc/stable/reference/generated/numpy.log.html">https://numpy.org/doc/stable/reference/generated/numpy.log.html</a></div>
+</div>
+</section><section class="lib"><h2>3. GeoPandas: datos espaciales</h2>
+<div class="fn">
+<h3><code>gpd.read_file</code></h3>
+<p>Lee una capa geográfica (shapefile, GeoPackage…), incluso dentro de un ZIP.</p>
+<div class="uso">En el trabajo (2.1.1)</div>
+<pre><code>barrios = gpd.read_file(datos / &quot;barrios_ayto.zip&quot;).to_crs(crs)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; df = geopandas.read_file(&quot;nybb.shp&quot;)  # doctest: +SKIP</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.read_file.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.read_file.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoDataFrame.to_crs</code></h3>
+<p>Cambia el sistema de coordenadas. EPSG:25830 está en metros y sirve para medir áreas y distancias.</p>
+<div class="uso">En el trabajo (2.1.1)</div>
+<pre><code>zbs = gpd.read_file(...).to_crs(crs)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import Point
+&gt;&gt;&gt; d = {&#x27;col1&#x27;: [&#x27;name1&#x27;, &#x27;name2&#x27;], &#x27;geometry&#x27;: [Point(1, 2), Point(2, 1)]}
+&gt;&gt;&gt; gdf = geopandas.GeoDataFrame(d, crs=4326)
+&gt;&gt;&gt; gdf
+    col1     geometry
+0  name1  POINT (1 2)
+1  name2  POINT (2 1)
+&gt;&gt;&gt; gdf.crs  # doctest: +SKIP
+&lt;Geographic 2D CRS: EPSG:4326&gt;
+Name: WGS 84
+Axis Info [ellipsoidal]:
+- Lat[north]: Geodetic latitude (degree)
+- Lon[east]: Geodetic longitude (degree)
+Area of Use:
+- name: World
+- bounds: (-180.0, -90.0, 180.0, 90.0)
+Datum: World Geodetic System 1984
+- Ellipsoid: WGS 84
+- Prime Meridian: Greenwich
+
+&gt;&gt;&gt; gdf = gdf.to_crs(3857)
+&gt;&gt;&gt; gdf
+    col1                       geometry
+0  name1  POINT (111319.491 222684.209)
+1  name2  POINT (222638.982 111325.143)</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_crs.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_crs.html</a></div>
+</div>
+<div class="fn">
+<h3><code>gpd.points_from_xy</code></h3>
+<p>Crea puntos a partir de columnas de coordenadas.</p>
+<div class="uso">En el trabajo (2.1.5)</div>
+<pre><code>gpd.points_from_xy(hosp[&quot;localizacion_coordenada_x&quot;].astype(float), hosp[&quot;localizacion_coordenada_y&quot;].astype(float))</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import pandas as pd
+&gt;&gt;&gt; df = pd.DataFrame({&#x27;x&#x27;: [0, 1, 2], &#x27;y&#x27;: [0, 1, 2], &#x27;z&#x27;: [0, 1, 2]})
+&gt;&gt;&gt; df
+   x  y  z
+0  0  0  0
+1  1  1  1
+2  2  2  2
+&gt;&gt;&gt; geometry = geopandas.points_from_xy(x=[1, 0], y=[0, 1])
+&gt;&gt;&gt; geometry = geopandas.points_from_xy(df[&#x27;x&#x27;], df[&#x27;y&#x27;], df[&#x27;z&#x27;])
+&gt;&gt;&gt; gdf = geopandas.GeoDataFrame(
+...     df, geometry=geopandas.points_from_xy(df[&#x27;x&#x27;], df[&#x27;y&#x27;]))</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.points_from_xy.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.points_from_xy.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoSeries.area</code></h3>
+<p>Superficie de cada polígono, en las unidades del sistema de coordenadas (m²).</p>
+<div class="uso">En el trabajo (2.1.2)</div>
+<pre><code>barrios[&quot;densidad&quot;] = barrios[&quot;poblacion&quot;] / (barrios.area / 1e6)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import Polygon, LineString, Point
+&gt;&gt;&gt; s = geopandas.GeoSeries(
+...     [
+...         Polygon([(0, 0), (1, 1), (0, 1)]),
+...         Polygon([(10, 0), (10, 5), (0, 0)]),
+...         Polygon([(0, 0), (2, 2), (2, 0)]),
+...         LineString([(0, 0), (1, 1), (0, 1)]),
+...         Point(0, 1)
+...     ]
+... )
+&gt;&gt;&gt; s
+0       POLYGON ((0 0, 1 1, 0 1, 0 0))
+1    POLYGON ((10 0, 10 5, 0 0, 10 0))
+2       POLYGON ((0 0, 2 2, 2 0, 0 0))
+3           LINESTRING (0 0, 1 1, 0 1)
+4                          POINT (0 1)
+dtype: geometry
+
+&gt;&gt;&gt; s.area
+0     0.5
+1    25.0
+2     2.0
+3     0.0
+4     0.0
+dtype: float64</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.area.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.area.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoSeries.centroid</code></h3>
+<p>Punto central de cada polígono.</p>
+<div class="uso">En el trabajo (2.1.5)</div>
+<pre><code>centro = barrios[[&quot;cod_barrio&quot;]].set_geometry(barrios.centroid)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import Polygon, LineString, Point
+&gt;&gt;&gt; s = geopandas.GeoSeries(
+...     [
+...         Polygon([(0, 0), (1, 1), (0, 1)]),
+...         LineString([(0, 0), (1, 1), (1, 0)]),
+...         Point(0, 0),
+...     ]
+... )
+&gt;&gt;&gt; s
+0    POLYGON ((0 0, 1 1, 0 1, 0 0))
+1        LINESTRING (0 0, 1 1, 1 0)
+2                       POINT (0 0)
+dtype: geometry
+
+&gt;&gt;&gt; s.centroid
+0    POINT (0.33333 0.66667)
+1        POINT (0.70711 0.5)
+2                POINT (0 0)
+dtype: geometry</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.centroid.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.centroid.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoSeries.boundary</code></h3>
+<p>Contorno de cada polígono, como línea.</p>
+<div class="uso">En el trabajo (2.1.3)</div>
+<pre><code>barrios.boundary.plot(ax=ax3, color=gris, linewidth=.5)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import Polygon, LineString, Point
+&gt;&gt;&gt; s = geopandas.GeoSeries(
+...     [
+...         Polygon([(0, 0), (1, 1), (0, 1)]),
+...         LineString([(0, 0), (1, 1), (1, 0)]),
+...         Point(0, 0),
+...     ]
+... )
+&gt;&gt;&gt; s
+0    POLYGON ((0 0, 1 1, 0 1, 0 0))
+1        LINESTRING (0 0, 1 1, 1 0)
+2                       POINT (0 0)
+dtype: geometry
+
+&gt;&gt;&gt; s.boundary
+0    LINESTRING (0 0, 1 1, 0 1, 0 0)
+1          MULTIPOINT ((0 0), (1 0))
+2           GEOMETRYCOLLECTION EMPTY
+dtype: geometry</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.boundary.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.boundary.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoSeries.is_valid</code></h3>
+<p>Indica si cada polígono es válido (por ejemplo, que no se cruce consigo mismo).</p>
+<div class="uso">En el trabajo (2.1.1)</div>
+<pre><code>(~zbs.is_valid).sum()</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>An example with one invalid polygon (a bowtie geometry crossing itself)
+and one missing geometry:
+
+&gt;&gt;&gt; from shapely.geometry import Polygon
+&gt;&gt;&gt; s = geopandas.GeoSeries(
+...     [
+...         Polygon([(0, 0), (1, 1), (0, 1)]),
+...         Polygon([(0,0), (1, 1), (1, 0), (0, 1)]),  # bowtie geometry
+...         Polygon([(0, 0), (2, 2), (2, 0)]),
+...         None
+...     ]
+... )
+&gt;&gt;&gt; s
+0         POLYGON ((0 0, 1 1, 0 1, 0 0))
+1    POLYGON ((0 0, 1 1, 1 0, 0 1, 0 0))
+2         POLYGON ((0 0, 2 2, 2 0, 0 0))
+3                                   None
+dtype: geometry
+
+&gt;&gt;&gt; s.is_valid
+0     True
+1    False
+2     True
+3    False
+dtype: bool</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.is_valid.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.is_valid.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoSeries.make_valid</code></h3>
+<p>Repara los polígonos no válidos.</p>
+<div class="uso">En el trabajo (2.1.1)</div>
+<pre><code>zbs[&quot;geometry&quot;] = zbs.make_valid()</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import MultiPolygon, Polygon, LineString, Point
+&gt;&gt;&gt; s = geopandas.GeoSeries(
+...     [
+...         Polygon([(0, 0), (0, 2), (1, 1), (2, 2), (2, 0), (1, 1), (0, 0)]),
+...         Polygon([(0, 2), (0, 1), (2, 0), (0, 0), (0, 2)]),
+...         LineString([(0, 0), (1, 1), (1, 0)]),
+...     ],
+... )
+&gt;&gt;&gt; s
+0    POLYGON ((0 0, 0 2, 1 1, 2 2, 2 0, 1 1, 0 0))
+1              POLYGON ((0 2, 0 1, 2 0, 0 0, 0 2))
+2                       LINESTRING (0 0, 1 1, 1 0)
+dtype: geometry
+
+&gt;&gt;&gt; s.make_valid()
+0    MULTIPOLYGON (((1 1, 0 0, 0 2, 1 1)), ((2 0, 1...
+1    GEOMETRYCOLLECTION (POLYGON ((2 0, 0 0, 0 1, 2...
+2                           LINESTRING (0 0, 1 1, 1 0)
+dtype: geometry</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.make_valid.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.make_valid.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoSeries.intersection</code></h3>
+<p>Parte común entre cada geometría y otra.</p>
+<div class="uso">En el trabajo (2.1.1)</div>
+<pre><code>zbs[&quot;frac_dentro&quot;] = zbs.intersection(madrid).area / zbs.area</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import Polygon, LineString, Point
+&gt;&gt;&gt; s = geopandas.GeoSeries(
+...     [
+...         Polygon([(0, 0), (2, 2), (0, 2)]),
+...         Polygon([(0, 0), (2, 2), (0, 2)]),
+...         LineString([(0, 0), (2, 2)]),
+...         LineString([(2, 0), (0, 2)]),
+...         Point(0, 1),
+# (...)
+&gt;&gt;&gt; s.intersection(Polygon([(0, 0), (1, 1), (0, 1)]))
+0    POLYGON ((0 0, 0 1, 1 1, 0 0))
+1    POLYGON ((0 0, 0 1, 1 1, 0 0))
+2             LINESTRING (0 0, 1 1)
+3                       POINT (1 1)
+4                       POINT (0 1)
+dtype: geometry</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.intersection.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.intersection.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoSeries.union_all</code></h3>
+<p>Une todos los polígonos en uno: aquí, el contorno del municipio.</p>
+<div class="uso">En el trabajo (2.1.1)</div>
+<pre><code>madrid = distritos.union_all()</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import box
+&gt;&gt;&gt; s = geopandas.GeoSeries([box(0, 0, 1, 1), box(0, 0, 2, 2)])
+&gt;&gt;&gt; s
+0    POLYGON ((1 0, 1 1, 0 1, 0 0, 1 0))
+1    POLYGON ((2 0, 2 2, 0 2, 0 0, 2 0))
+dtype: geometry
+
+&gt;&gt;&gt; s.union_all()
+&lt;POLYGON ((0 1, 0 2, 2 2, 2 0, 1 0, 0 0, 0 1))&gt;</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.union_all.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.union_all.html</a></div>
+</div>
+<div class="fn">
+<h3><code>gpd.overlay</code></h3>
+<p>Corta dos capas de polígonos entre sí. Cada trozo resultante conserva las columnas de las dos capas.</p>
+<div class="uso">En el trabajo (2.1.3)</div>
+<pre><code>trozos = gpd.overlay(barrios[[&quot;cod_barrio&quot;, &quot;poblacion&quot;, &quot;geometry&quot;]], zbs[[&quot;cod_zbs&quot;, &quot;geometry&quot;]], how=&quot;intersection&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; from shapely.geometry import Polygon
+&gt;&gt;&gt; polys1 = geopandas.GeoSeries([Polygon([(0,0), (2,0), (2,2), (0,2)]),
+...                               Polygon([(2,2), (4,2), (4,4), (2,4)])])
+&gt;&gt;&gt; polys2 = geopandas.GeoSeries([Polygon([(1,1), (3,1), (3,3), (1,3)]),
+...                               Polygon([(3,3), (5,3), (5,5), (3,5)])])
+&gt;&gt;&gt; df1 = geopandas.GeoDataFrame({&#x27;geometry&#x27;: polys1, &#x27;df1_data&#x27;:[1,2]})
+&gt;&gt;&gt; df2 = geopandas.GeoDataFrame({&#x27;geometry&#x27;: polys2, &#x27;df2_data&#x27;:[1,2]})
+
+&gt;&gt;&gt; geopandas.overlay(df1, df2, how=&#x27;union&#x27;)
+    df1_data  df2_data                                           geometry
+0       1.0       1.0                POLYGON ((2 2, 2 1, 1 1, 1 2, 2 2))
+1       2.0       1.0                POLYGON ((2 2, 2 3, 3 3, 3 2, 2 2))
+2       2.0       2.0                POLYGON ((4 4, 4 3, 3 3, 3 4, 4 4))
+3       1.0       NaN      POLYGON ((2 0, 0 0, 0 2, 1 2, 1 1, 2 1, 2 0))
+4       2.0       NaN  MULTIPOLYGON (((3 4, 3 3, 2 3, 2 4, 3 4)), ((4...
+5       NaN       1.0  MULTIPOLYGON (((2 3, 2 2, 1 2, 1 3, 2 3)), ((3...
+6       NaN       2.0      POLYGON ((3 5, 5 5, 5 3, 4 3, 4 4, 3 4, 3 5))</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.overlay.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.overlay.html</a></div>
+</div>
+<div class="fn">
+<h3><code>gpd.sjoin</code></h3>
+<p>Unión espacial: a cada punto le asigna el polígono en el que cae.</p>
+<div class="uso">En el trabajo (2.1.5)</div>
+<pre><code>gpd.sjoin(hosp, barrios[[&quot;cod_barrio&quot;, &quot;geometry&quot;]], predicate=&quot;within&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import geodatasets
+&gt;&gt;&gt; chicago = geopandas.read_file(
+...     geodatasets.get_path(&quot;geoda.chicago_health&quot;)
+... )
+&gt;&gt;&gt; groceries = geopandas.read_file(
+...     geodatasets.get_path(&quot;geoda.groceries&quot;)
+... ).to_crs(chicago.crs)
+
+# (...)
+&gt;&gt;&gt; groceries_w_communities = geopandas.sjoin(groceries, chicago)
+&gt;&gt;&gt; groceries_w_communities.head()  # doctest: +SKIP
+   OBJECTID       community                           geometry
+0        16          UPTOWN  MULTIPOINT ((-87.65661 41.97321))
+1        18     MORGAN PARK  MULTIPOINT ((-87.68136 41.69713))
+2        22  NEAR WEST SIDE  MULTIPOINT ((-87.63918 41.86847))
+3        23  NEAR WEST SIDE  MULTIPOINT ((-87.65495 41.87783))
+4        27         CHATHAM  MULTIPOINT ((-87.62715 41.73623))
+[5 rows x 95 columns]</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin.html</a></div>
+</div>
+<div class="fn">
+<h3><code>gpd.sjoin_nearest</code></h3>
+<p>A cada geometría le asigna la más cercana de otra capa, y la distancia.</p>
+<div class="uso">En el trabajo (2.1.5)</div>
+<pre><code>gpd.sjoin_nearest(centro, hosp[[&quot;geometry&quot;]], distance_col=&quot;m&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import geodatasets
+&gt;&gt;&gt; groceries = geopandas.read_file(
+...     geodatasets.get_path(&quot;geoda.groceries&quot;)
+... )
+&gt;&gt;&gt; chicago = geopandas.read_file(
+...     geodatasets.get_path(&quot;geoda.chicago_health&quot;)
+... ).to_crs(groceries.crs)
+
+# (...)
+&gt;&gt;&gt; groceries_w_communities = geopandas.sjoin_nearest(groceries, chicago)
+&gt;&gt;&gt; groceries_w_communities[[&quot;Chain&quot;, &quot;community&quot;, &quot;geometry&quot;]].head(2)
+               Chain    community                                geometry
+0     VIET HOA PLAZA       UPTOWN   MULTIPOINT ((1168268.672 1933554.35))
+1  COUNTY FAIR FOODS  MORGAN PARK  MULTIPOINT ((1162302.618 1832900.224))</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin_nearest.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.sjoin_nearest.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoDataFrame.plot</code></h3>
+<p>Dibuja un mapa. Con <code>column</code> y <code>scheme</code> colorea cada zona por clases (mapa coroplético).</p>
+<div class="uso">En el trabajo (P1 (función mapa))</div>
+<pre><code>barrios.plot(column=&quot;densidad&quot;, cmap=&quot;Reds&quot;, scheme=&quot;fisher_jenks&quot;, k=5, legend=True)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import geodatasets
+&gt;&gt;&gt; df = geopandas.read_file(geodatasets.get_path(&quot;nybb&quot;))
+&gt;&gt;&gt; df.head()  # doctest: +SKIP
+   BoroCode  ...                                           geometry
+0         5  ...  MULTIPOLYGON (((970217.022 145643.332, 970227....
+1         4  ...  MULTIPOLYGON (((1029606.077 156073.814, 102957...
+2         3  ...  MULTIPOLYGON (((1021176.479 151374.797, 102100...
+3         1  ...  MULTIPOLYGON (((981219.056 188655.316, 980940....
+4         2  ...  MULTIPOLYGON (((1012821.806 229228.265, 101278...
+
+&gt;&gt;&gt; df.plot(&quot;BoroName&quot;, cmap=&quot;Set1&quot;)  # doctest: +SKIP</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.plot.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.plot.html</a></div>
+</div>
+<div class="fn">
+<h3><code>GeoDataFrame.to_file</code></h3>
+<p>Guarda una capa geográfica. En un GeoPackage, cada capa va con su nombre (<code>layer</code>).</p>
+<div class="uso">En el trabajo (2.1.7)</div>
+<pre><code>t[[cols[0], &quot;geometry&quot;]].to_file(mapas, layer=nombre, driver=&quot;GPKG&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; gdf.to_file(&#x27;dataframe.shp&#x27;)  # doctest: +SKIP</code></pre>
+<div class="url">Fuente: <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_file.html">https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.to_file.html</a></div>
+</div>
+</section><section class="lib"><h2>4. mapclassify: clases para mapas</h2>
+<div class="fn">
+<h3><code>mapclassify.FisherJenks</code></h3>
+<p>Agrupa los valores en k clases lo más homogéneas posible. GeoPandas lo usa al poner <code>scheme=&quot;fisher_jenks&quot;</code>.</p>
+<div class="uso">En el trabajo (P1)</div>
+<pre><code>mapa(barrios, &quot;densidad&quot;, ...)   # scheme=&quot;fisher_jenks&quot;, k=5</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import mapclassify
+&gt;&gt;&gt; cal = mapclassify.load_example()
+&gt;&gt;&gt; fj = mapclassify.FisherJenks(cal)
+&gt;&gt;&gt; float(fj.adcm)
+799.24</code></pre>
+<div class="url">Fuente: <a href="https://pysal.org/mapclassify/stable/generated/mapclassify.FisherJenks.html">https://pysal.org/mapclassify/stable/generated/mapclassify.FisherJenks.html</a></div>
+</div>
+</section><section class="lib"><h2>5. Matplotlib y seaborn: gráficos</h2>
+<div class="fn">
+<h3><code>plt.subplots</code></h3>
+<p>Crea una figura con uno o varios paneles (<code>ax</code>).</p>
+<div class="uso">En el trabajo (P1)</div>
+<pre><code>fig, ejes = plt.subplots(1, 2, figsize=(15, 8))</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code># First create some toy data:
+x = np.linspace(0, 2*np.pi, 400)
+y = np.sin(x**2)
+
+# Create just a figure and only one subplot
+fig, ax = plt.subplots()
+ax.plot(x, y)
+ax.set_title(&#x27;Simple plot&#x27;)
+
+# Create two subplots and unpack the output array immediately
+f, (ax1, ax2) = plt.subplots(1, 2, sharey=True)
+ax1.plot(x, y)
+ax1.set_title(&#x27;Sharing Y axis&#x27;)
+ax2.scatter(x, y)</code></pre>
+<div class="url">Fuente: <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html</a></div>
+</div>
+<div class="fn">
+<h3><code>Axes.plot</code></h3>
+<p>Dibuja una línea.</p>
+<div class="uso">En el trabajo (P2)</div>
+<pre><code>ax.plot(diaria, color=rojo, label=&quot;Serie diaria (media de 7 días)&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; plot(x, y)        # plot x and y using default line style and color
+&gt;&gt;&gt; plot(x, y, &#x27;bo&#x27;)  # plot x and y using blue circle markers
+&gt;&gt;&gt; plot(y)           # plot y using x as index array 0..N-1
+&gt;&gt;&gt; plot(y, &#x27;r+&#x27;)     # ditto, but with red plusses
+&gt;&gt;&gt; plot(x, y, &#x27;go--&#x27;, linewidth=2, markersize=12)
+&gt;&gt;&gt; plot(x, y, color=&#x27;green&#x27;, marker=&#x27;o&#x27;, linestyle=&#x27;dashed&#x27;,
+...      linewidth=2, markersize=12)</code></pre>
+<div class="url">Fuente: <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html</a></div>
+</div>
+<div class="fn">
+<h3><code>Axes.axvspan</code></h3>
+<p>Sombrea un intervalo del eje horizontal.</p>
+<div class="uso">En el trabajo (P2)</div>
+<pre><code>ax.axvspan(pd.Timestamp(&quot;2020-09-01&quot;), pd.Timestamp(&quot;2020-12-31&quot;), color=&quot;orange&quot;, alpha=.15)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Draw a vertical, green, translucent rectangle from x = 1.25 to
+x = 1.55 that spans the yrange of the Axes.
+
+&gt;&gt;&gt; axvspan(1.25, 1.55, facecolor=&#x27;g&#x27;, alpha=0.5)</code></pre>
+<div class="url">Fuente: <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axvspan.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axvspan.html</a></div>
+</div>
+<div class="fn">
+<h3><code>Axes.axvline</code></h3>
+<p>Línea vertical en una posición.</p>
+<div class="uso">En el trabajo (P2)</div>
+<pre><code>ax.axvline(pd.Timestamp(&quot;2020-12-27&quot;), color=&quot;green&quot;, ls=&quot;--&quot;)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>* draw a thick red vline at *x* = 0 that spans the yrange::
+
+&gt;&gt;&gt; axvline(linewidth=4, color=&#x27;r&#x27;)
+
+* draw a default vline at *x* = 1 that spans the yrange::
+
+&gt;&gt;&gt; axvline(x=1)
+
+* draw a default vline at *x* = .5 that spans the middle half of
+  the yrange::
+
+&gt;&gt;&gt; axvline(x=.5, ymin=0.25, ymax=0.75)</code></pre>
+<div class="url">Fuente: <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axvline.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axvline.html</a></div>
+</div>
+<div class="fn">
+<h3><code>Figure.savefig</code></h3>
+<p>Guarda la figura en un fichero (versión estática de cada resultado).</p>
+<div class="uso">En el trabajo (P1, P2 y 5.1)</div>
+<pre><code>fig.savefig(figuras / &quot;02_curva_real.png&quot;, dpi=180, bbox_inches=&quot;tight&quot;)</code></pre>
+<div class="of">Documentación oficial</div><p class="sin">La ficha oficial de esta función no incluye ejemplo de código.</p>
+<div class="url">Fuente: <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html">https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html</a></div>
+</div>
+<div class="fn">
+<h3><code>sns.set_theme</code></h3>
+<p>Estilo común para todos los gráficos.</p>
+<div class="uso">En el trabajo (0)</div>
+<pre><code>sns.set_theme(style=&quot;white&quot;, font_scale=0.95)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code># Calling this function with no arguments will activate seaborn&#x27;s &quot;default&quot; theme:
+sns.set_theme()
+
+# The seaborn theme is decomposed into several distinct sets of parameters that you can control independently:
+sns.set_theme(style=&quot;whitegrid&quot;, palette=&quot;pastel&quot;)
+
+# Pass None to preserve the current values for a given set of parameters:
+sns.set_theme(style=&quot;white&quot;, palette=None)</code></pre>
+<div class="url">Fuente: <a href="https://seaborn.pydata.org/generated/seaborn.set_theme.html">https://seaborn.pydata.org/generated/seaborn.set_theme.html</a></div>
+</div>
+<div class="fn">
+<h3><code>sns.despine</code></h3>
+<p>Quita los bordes superior y derecho del gráfico.</p>
+<div class="uso">En el trabajo (P2)</div>
+<pre><code>sns.despine()</code></pre>
+<div class="of">Documentación oficial</div><p class="sin">La ficha oficial de esta función no incluye ejemplo de código.</p>
+<div class="url">Fuente: <a href="https://seaborn.pydata.org/generated/seaborn.despine.html">https://seaborn.pydata.org/generated/seaborn.despine.html</a></div>
+</div>
+</section><section class="lib"><h2>6. libpysal, esda y splot: autocorrelación espacial</h2>
+<div class="fn">
+<h3><code>Queen.from_dataframe</code></h3>
+<p>Matriz de vecindad: dos zonas son vecinas si comparten un borde o un vértice (como la reina del ajedrez).</p>
+<div class="uso">En el trabajo (Bloque 3 (P2))</div>
+<pre><code>w = Queen.from_dataframe(zbs)
+w.transform = &quot;r&quot;      # cada fila suma 1</code></pre>
+<div class="of">Ejemplo oficial de la clase Queen (construida desde un shapefile; from_dataframe hace lo mismo desde un GeoDataFrame)</div><pre class="ofc"><code>&gt;&gt;&gt; from libpysal.weights import Queen
+&gt;&gt;&gt; import libpysal
+&gt;&gt;&gt; wq=Queen.from_shapefile(libpysal.examples.get_path(&quot;columbus.shp&quot;))
+&gt;&gt;&gt; &quot;%.3f&quot;%wq.pct_nonzero
+&#x27;9.829&#x27;
+&gt;&gt;&gt; wq=Queen.from_shapefile(libpysal.examples.get_path(&quot;columbus.shp&quot;),&quot;POLYID&quot;)
+&gt;&gt;&gt; &quot;%.3f&quot;%wq.pct_nonzero
+&#x27;9.829&#x27;
+&gt;&gt;&gt; wq=Queen.from_shapefile(
+...     libpysal.examples.get_path(&quot;columbus.shp&quot;), sparse=True
+... )
+&gt;&gt;&gt; pct_sp = wq.sparse.nnz *1. / wq.n**2
+&gt;&gt;&gt; &quot;%.3f&quot;%pct_sp
+&#x27;0.098&#x27;</code></pre>
+<div class="url">Fuente: <a href="https://pysal.org/libpysal/stable/generated/libpysal.weights.Queen.html">https://pysal.org/libpysal/stable/generated/libpysal.weights.Queen.html</a></div>
+</div>
+<div class="fn">
+<h3><code>KNN.from_dataframe</code></h3>
+<p>Matriz de vecindad: cada zona tiene como vecinas sus k más cercanas. Sirve para comprobar que el resultado no depende de la definición de vecino.</p>
+<div class="uso">En el trabajo (Bloque 3 (P2))</div>
+<pre><code>w_knn = KNN.from_dataframe(zbs, k=5)</code></pre>
+<div class="of">Ejemplo oficial de la clase KNN (construida desde un árbol de puntos; from_dataframe hace lo mismo desde un GeoDataFrame)</div><pre class="ofc"><code>&gt;&gt;&gt; import libpysal
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; points = [(10, 10), (20, 10), (40, 10), (15, 20), (30, 20), (30, 30)]
+&gt;&gt;&gt; kd = libpysal.cg.KDTree(np.array(points))
+&gt;&gt;&gt; wnn2 = libpysal.weights.KNN(kd, 2)
+&gt;&gt;&gt; [1,3] == wnn2.neighbors[0]
+True
+&gt;&gt;&gt; wnn2 = KNN(kd,2)
+&gt;&gt;&gt; wnn2[0]
+{1: 1.0, 3: 1.0}
+&gt;&gt;&gt; wnn2[1]
+{0: 1.0, 3: 1.0}</code></pre>
+<div class="url">Fuente: <a href="https://pysal.org/libpysal/stable/generated/libpysal.weights.KNN.html">https://pysal.org/libpysal/stable/generated/libpysal.weights.KNN.html</a></div>
+</div>
+<div class="fn">
+<h3><code>esda.Moran</code></h3>
+<p>I de Moran global. H₀: la variable se reparte al azar en el espacio. Un I positivo con p-valor pequeño indica que las zonas parecidas están juntas.</p>
+<div class="uso">En el trabajo (Bloque 3 (P2))</div>
+<pre><code>mi = Moran(zbs[&quot;incidencia&quot;], w)
+mi.I, mi.p_sim</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import libpysal, numpy
+&gt;&gt;&gt; w = libpysal.io.open(libpysal.examples.get_path(&quot;stl.gal&quot;)).read()
+&gt;&gt;&gt; f = libpysal.io.open(libpysal.examples.get_path(&quot;stl_hom.txt&quot;))
+&gt;&gt;&gt; y = numpy.array(f.by_col[&#x27;HR8893&#x27;])
+&gt;&gt;&gt; from esda import Moran
+&gt;&gt;&gt; mi = Moran(y,  w)
+&gt;&gt;&gt; round(mi.I, 3)
+np.float64(0.244)
+&gt;&gt;&gt; mi.EI
+-0.012987012987012988
+&gt;&gt;&gt; round(mi.p_norm, 6)
+np.float64(0.000271)</code></pre>
+<div class="url">Fuente: <a href="https://pysal.org/esda/stable/generated/esda.Moran.html">https://pysal.org/esda/stable/generated/esda.Moran.html</a></div>
+</div>
+<div class="fn">
+<h3><code>esda.Moran_Local</code></h3>
+<p>LISA: Moran zona a zona. Clasifica cada zona en alto-alto (foco), bajo-bajo, alto-bajo o bajo-alto.</p>
+<div class="uso">En el trabajo (Bloque 3 (P2))</div>
+<pre><code>lisa = Moran_Local(zbs[&quot;incidencia&quot;], w)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import libpysal, numpy
+&gt;&gt;&gt; numpy.random.seed(10)
+&gt;&gt;&gt; w = libpysal.io.open(libpysal.examples.get_path(&quot;desmith.gal&quot;)).read()
+&gt;&gt;&gt; f = libpysal.io.open(libpysal.examples.get_path(&quot;desmith.txt&quot;))
+&gt;&gt;&gt; y = np.array(f.by_col[&#x27;z&#x27;])
+&gt;&gt;&gt; from esda import Moran_Local
+&gt;&gt;&gt; lm = Moran_Local(
+...     y,
+...     w,
+...     transformation=&quot;r&quot;,
+...     permutations=99,
+...     seed=12345,
+...     alternative=&quot;two-sided&quot;,
+... )
+&gt;&gt;&gt; lm.q
+array([4, 4, 4, 2, 3, 3, 1, 4, 3, 3])
+&gt;&gt;&gt; lm.p_z_sim[0]
+np.float64(0.24226691753791402)</code></pre>
+<div class="url">Fuente: <a href="https://pysal.org/esda/stable/generated/esda.Moran_Local.html">https://pysal.org/esda/stable/generated/esda.Moran_Local.html</a></div>
+</div>
+<div class="fn">
+<h3><code>splot moran_scatterplot</code></h3>
+<p>Diagrama de dispersión de Moran: valor de cada zona frente a la media de sus vecinas.</p>
+<div class="uso">En el trabajo (Bloque 3 (P2))</div>
+<pre><code>moran_scatterplot(mi)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Imports
+
+&gt;&gt;&gt; import matplotlib.pyplot as plt
+&gt;&gt;&gt; from libpysal.weights.contiguity import Queen
+&gt;&gt;&gt; from libpysal import examples
+&gt;&gt;&gt; import geopandas as gpd
+&gt;&gt;&gt; from esda.moran import (Moran, Moran_BV,
+...                         Moran_Local, Moran_Local_BV)
+# (...)
+&gt;&gt;&gt; fig, axs = plt.subplots(2, 2, figsize=(10,10),
+...                         subplot_kw={&#x27;aspect&#x27;: &#x27;equal&#x27;})
+&gt;&gt;&gt; moran_scatterplot(moran, p=0.05, ax=axs[0,0])
+&gt;&gt;&gt; moran_scatterplot(moran_loc, p=0.05, ax=axs[1,0])
+&gt;&gt;&gt; moran_scatterplot(moran_bv, p=0.05, ax=axs[0,1])
+&gt;&gt;&gt; moran_scatterplot(moran_loc_bv, p=0.05, ax=axs[1,1])
+&gt;&gt;&gt; plt.show()</code></pre>
+<div class="url">Fuente: <a href="https://splot.readthedocs.io/en/latest/generated/splot.esda.moran_scatterplot.html">https://splot.readthedocs.io/en/latest/generated/splot.esda.moran_scatterplot.html</a></div>
+</div>
+<div class="fn">
+<h3><code>splot lisa_cluster</code></h3>
+<p>Mapa de los grupos LISA significativos.</p>
+<div class="uso">En el trabajo (Bloque 3 (P2))</div>
+<pre><code>lisa_cluster(lisa, zbs, p=0.05)</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Imports
+
+&gt;&gt;&gt; import matplotlib.pyplot as plt
+&gt;&gt;&gt; from libpysal.weights.contiguity import Queen
+&gt;&gt;&gt; from libpysal import examples
+&gt;&gt;&gt; import geopandas as gpd
+&gt;&gt;&gt; from esda.moran import Moran_Local
+&gt;&gt;&gt; from splot.esda import lisa_cluster
+
+Data preparation and statistical analysis
+
+&gt;&gt;&gt; guerry = examples.load_example(&#x27;Guerry&#x27;)
+&gt;&gt;&gt; link_to_data = guerry.get_path(&#x27;guerry.shp&#x27;)
+&gt;&gt;&gt; gdf = gpd.read_file(link_to_data)
+&gt;&gt;&gt; y = gdf[&#x27;Donatns&#x27;].values
+&gt;&gt;&gt; w = Queen.from_dataframe(gdf)
+&gt;&gt;&gt; w.transform = &#x27;r&#x27;
+&gt;&gt;&gt; moran_loc = Moran_Local(y, w)
+
+Plotting
+
+&gt;&gt;&gt; fig = lisa_cluster(moran_loc, gdf)
+&gt;&gt;&gt; plt.show()</code></pre>
+<div class="url">Fuente: <a href="https://splot.readthedocs.io/en/latest/generated/splot.esda.lisa_cluster.html">https://splot.readthedocs.io/en/latest/generated/splot.esda.lisa_cluster.html</a></div>
+</div>
+</section><section class="lib"><h2>7. SciPy: tasa de crecimiento y modelo</h2>
+<div class="fn">
+<h3><code>stats.linregress</code></h3>
+<p>Regresión lineal simple. Sobre log(casos), la pendiente es la tasa de crecimiento r, y el tiempo de duplicación es ln 2 / r. Devuelve el error típico para dar un intervalo.</p>
+<div class="uso">En el trabajo (Bloque 3 (P3))</div>
+<pre><code>ajuste = linregress(dias, np.log(casos))
+duplicacion = np.log(2) / ajuste.slope</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; import matplotlib.pyplot as plt
+&gt;&gt;&gt; from scipy import stats
+&gt;&gt;&gt; rng = np.random.default_rng()
+
+Generate some data:
+
+&gt;&gt;&gt; x = rng.random(10)
+&gt;&gt;&gt; y = 1.6*x + rng.random(10)
+
+Perform the linear regression:
+
+&gt;&gt;&gt; res = stats.linregress(x, y)</code></pre>
+<div class="url">Fuente: <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html</a></div>
+</div>
+<div class="fn">
+<h3><code>integrate.solve_ivp</code></h3>
+<p>Resuelve ecuaciones diferenciales: aquí, el modelo SEIR por barrios.</p>
+<div class="uso">En el trabajo (Bloque 4)</div>
+<pre><code>sol = solve_ivp(seir, (0, dias), estado_inicial, t_eval=np.arange(dias))</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>Basic exponential decay showing automatically chosen time points.
+
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; from scipy.integrate import solve_ivp
+&gt;&gt;&gt; def exponential_decay(t, y): return -0.5 * y
+&gt;&gt;&gt; sol = solve_ivp(exponential_decay, [0, 10], [2, 4, 8])
+&gt;&gt;&gt; print(sol.t)
+[ 0.          0.11487653  1.26364188  3.06061781  4.81611105  6.57445806
+  8.33328988 10.        ]
+&gt;&gt;&gt; print(sol.y)
+[[2.         1.88836035 1.06327177 0.43319312 0.18017253 0.07483045
+  0.03107158 0.01350781]
+ [4.         3.7767207  2.12654355 0.86638624 0.36034507 0.14966091
+  0.06214316 0.02701561]
+ [8.         7.5534414  4.25308709 1.73277247 0.72069014 0.29932181
+  0.12428631 0.05403123]]</code></pre>
+<div class="url">Fuente: <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html</a></div>
+</div>
+<div class="fn">
+<h3><code>optimize.least_squares</code></h3>
+<p>Busca los parámetros que minimizan la diferencia entre el modelo y los datos: aquí, β y el acoplamiento.</p>
+<div class="uso">En el trabajo (Bloque 4)</div>
+<pre><code>ajuste = least_squares(error, x0=[0.3, 0.1], bounds=([0, 0], [2, 1]))</code></pre>
+<div class="of">Ejemplo de la documentación oficial</div><pre class="ofc"><code>In this example we find a minimum of the Rosenbrock function without bounds
+on independent variables.
+
+&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; def fun_rosenbrock(x):
+...     return np.array([10 * (x[1] - x[0]**2), (1 - x[0])])
+
+Notice that we only provide the vector of the residuals. The algorithm
+constructs the cost function as a sum of squares of the residuals, which
+gives the Rosenbrock function. The exact minimum is at ``x = [1.0, 1.0]``.
+
+&gt;&gt;&gt; from scipy.optimize import least_squares
+&gt;&gt;&gt; x0_rosenbrock = np.array([2, 2])
+&gt;&gt;&gt; res_1 = least_squares(fun_rosenbrock, x0_rosenbrock)
+&gt;&gt;&gt; res_1.x
+array([ 1.,  1.])
+&gt;&gt;&gt; res_1.cost
+9.8669242910846867e-30
+&gt;&gt;&gt; res_1.optimality
+8.8928864934219529e-14</code></pre>
+<div class="url">Fuente: <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html</a></div>
+</div>
+</section>
+</body></html>
